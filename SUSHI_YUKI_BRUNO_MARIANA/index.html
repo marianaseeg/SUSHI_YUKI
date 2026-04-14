@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+<meta charset="UTF-8">
+<title>YUKI SUSHI</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600&family=Roboto&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Roboto', sans-serif;
+    background: #0a0a0a;
+    color: white;
+}
+
+header {
+    background: #111;
+    padding: 20px;
+    text-align: center;
+    border-bottom: 2px solid red;
+}
+
+header h1 {
+    font-family: 'Oswald';
+    color: red;
+    letter-spacing: 3px;
+}
+
+nav {
+    background: black;
+    padding: 10px;
+    text-align: center;
+}
+
+nav button {
+    background: red;
+    color: white;
+    border: none;
+    padding: 10px;
+    margin: 5px;
+    cursor: pointer;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+    padding: 20px;
+}
+
+h2 {
+    color: red;
+    border-bottom: 1px solid #333;
+}
+
+.produto {
+    display: flex;
+    border-bottom: 1px solid #333;
+    padding: 15px 0;
+}
+
+.produto img {
+    width: 120px;
+    height: 80px;
+    object-fit: cover;
+    margin-right: 20px;
+}
+
+.info {
+    flex: 1;
+}
+
+.preco {
+    font-size: 18px;
+}
+
+button {
+    background: red;
+    color: white;
+    border: none;
+    padding: 8px;
+    cursor: pointer;
+}
+
+.topo {
+    margin-bottom: 20px;
+}
+
+#aviso {
+    display: none;
+    background: red;
+    padding: 10px;
+    text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>YUKI SUSHI</h1>
+</header>
+
+<nav>
+<button onclick="irPara('sushi')">Sushis</button>
+<button onclick="irPara('especiais')">Especiais</button>
+<button onclick="irPara('bebidas')">Bebidas</button>
+<button onclick="irPara('sobremesas')">Sobremesas</button>
+</nav>
+
+<div class="container">
+
+<div class="topo">
+🛒 <span id="carrinho">0</span> | 💰 R$ <span id="total">0</span>
+</div>
+
+<!-- SUSHIS -->
+<h2 id="sushi">Sushis</h2>
+
+<div class="produto">
+<img src="combo20peças.jpg" alt="combo de sushi">
+<div class="info">
+<h3>Combo 20 peças</h3>
+<p>Sushi variado fresco.</p>
+<div class="preco">R$ 40</div>
+</div>
+<button onclick="add(40)">Adicionar</button>
+</div>
+
+<div class="produto">
+<img src="hot-roll.webp" alt="sushi de salmão empanado">
+<div class="info">
+<h3>Hot Roll</h3>
+<p>Sushi empanado crocante.</p>
+<div class="preco">R$ 25</div>
+</div>
+<button onclick="add(25)">Adicionar</button>
+</div>
+
+<div class="produto">
+<img src="niguiri-salmao-4-unidades.jpg" alt="niguiri de salmão com arroz">
+<div class="info">
+<h3>Nigiri Salmão</h3>
+<p>Salmão fresco sobre arroz.</p>
+<div class="preco">R$ 22</div>
+</div>
+<button onclick="add(22)">Adicionar</button>
+</div>
+
+<!-- ESPECIAIS -->
+<h2 id="especiais">Especiais</h2>
+
+<div class="produto">
+<img src="dragonroll.jpg" alt="sushi com abacate e camarão">
+<div class="info">
+<h3>Dragon Roll</h3>
+<p>Camarão + abacate.</p>
+<div class="preco">R$ 35</div>
+</div>
+<button onclick="add(35)">Adicionar</button>
+</div>
+
+<div class="produto">
+<img src="philadelphia-roll1-1655475836.avif" alt="sushi de camarão com cream cheese frito">
+<div class="info">
+<h3>Philadelphia Roll</h3>
+<p>Salmão com cream cheese.</p>
+<div class="preco">R$ 30</div>
+</div>
+<button onclick="add(30)">Adicionar</button>
+</div>
+
+<div class="produto">
+<img src="rainbowroll.jpg" alt="sushi com frutas e peixe">
+<div class="info">
+<h3>Rainbow Roll</h3>
+<p>Mix colorido de peixes.</p>
+<div class="preco">R$ 38</div>
+</div>
+<button onclick="add(38)">Adicionar</button>
+</div>
+
+<!-- BEBIDAS -->
+<h2 id="bebidas">Bebidas</h2>
+
+<div class="produto">
+<img src="coca-cola-background-fxc8l6gka0g06n87.jpg" alt="">
+<div class="info">
+<h3>Coca-Cola</h3>
+<p>Lata 350ml.</p>
+<div class="preco">R$ 6</div>
+</div>
+<button onclick="add(6)">Adicionar</button>
+</div>
+
+<div class="produto">
+<img src="sucosnaturais.jpg" alt="">
+<div class="info">
+<h3>Suco Natural</h3>
+<p>Laranja ou limão.</p>
+<div class="preco">R$ 8</div>
+</div>
+<button onclick="add(8)">Adicionar</button>
+</div>
+
+<div class="produto">
+<img src="chá-gelado-de-long-island-do-cocktail-em-um-fundo-preto-69980221.webp" alt="">
+<div class="info">
+<h3>Chá Gelado</h3>
+<p>Tradicional japonês.</p>
+<div class="preco">R$ 7</div>
+</div>
+<button onclick="add(7)">Adicionar</button>
+</div>
+
+<!-- SOBREMESAS -->
+<h2 id="sobremesas">Sobremesas</h2>
+
+<div class="produto">
+<img src="mochi.jpg" alt="">
+<div class="info">
+<h3>Mochi</h3>
+<p>Doce japonês recheado.</p>
+<div class="preco">R$ 12</div>
+</div>
+<button onclick="add(12)">Adicionar</button>
+</div>
+
+<div class="produto">
+<img src="5ed31fba-a7e6-420a-923a-2c128f18e2b3.avif" alt="">
+<div class="info">
+<h3>Cheesecake</h3>
+<p>Sobremesa cremosa.</p>
+<div class="preco">R$ 15</div>
+</div>
+<button onclick="add(15)">Adicionar</button>
+</div>
+
+<div id="aviso">Item adicionado!</div>
+
+</div>
+
+<script>
+var itens = 0;
+var total = 0;
+
+function add(preco) {
+    itens++;
+    total += preco;
+
+    document.getElementById("carrinho").innerText = itens;
+    document.getElementById("total").innerText = total;
+
+    var aviso = document.getElementById("aviso");
+    aviso.style.display = "block";
+
+    setTimeout(() => aviso.style.display = "none", 1200);
+}
+
+function irPara(id) {
+    document.getElementById(id).scrollIntoView({behavior:"smooth"});
+}
+</script>
+
+</body>
+</html>
